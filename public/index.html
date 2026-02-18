@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 YouTube MP3 Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 YouTube MP3 Downloader</h1>
+            <p class="subtitle">Obtén información y descarga audio de videos de YouTube</p>
+        </header>
+
+        <main>
+            <!-- Sección de entrada de URLs -->
+            <section class="input-section">
+                <div class="input-container">
+                    <textarea 
+                        id="urlInput" 
+                        placeholder="Pega aquí las URLs de YouTube (una por línea)
+
+Ejemplos de URLs válidas:
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+https://youtu.be/9bZkp7q19f0
+https://www.youtube.com/watch?v=VIDEO_ID
+
+📝 Asegúrate de pegar la URL completa"
+                        rows="8"
+                    ></textarea>
+                    <div class="button-group">
+                        <button id="getInfoBtn" class="btn btn-primary">
+                            📋 Obtener Información
+                        </button>
+                        <button id="clearBtn" class="btn btn-secondary">
+                            🗑️ Limpiar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estadísticas -->
+            <section id="statsSection" class="stats-section" style="display: none;">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalVideos">0</div>
+                    <div class="stat-label">Videos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalDuration">0:00</div>
+                    <div class="stat-label">Duración Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="readyCount">0</div>
+                    <div class="stat-label">Listos</div>
+                </div>
+            </section>
+
+            <!-- Sección de resultados -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>📹 Videos Encontrados</h2>
+                    <button id="downloadAllBtn" class="btn btn-success">
+                        ⬇️ Descargar Todos
+                    </button>
+                </div>
+                <div id="videosList" class="videos-list"></div>
+            </section>
+
+            <!-- Sección de descargas en progreso -->
+            <section id="downloadSection" class="download-section" style="display: none;">
+                <h2>⏬ Descargas en Progreso</h2>
+                <div id="downloadsList" class="downloads-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>⚠️ Usa esta herramienta de manera responsable y respeta los derechos de autor</p>
+        </footer>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Obteniendo información...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
